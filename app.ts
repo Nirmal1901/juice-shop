@@ -13,5 +13,9 @@ async function app () {
 
 app()
   .catch(err => {
-    throw err
+    console.error('Failed to start application:', err)
+    if (err.stack) {
+      console.error('Stack trace:', err.stack)
+    }
+    process.exit(1)
   })
