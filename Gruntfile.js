@@ -72,7 +72,7 @@ module.exports = function (grunt) {
     const crypto = require('node:crypto')
     fs.readdirSync('dist/').forEach(file => {
       const buffer = fs.readFileSync('dist/' + file)
-      const md5 = crypto.createHash('md5')
+      const md5 = crypto.createHash('sha512')
       md5.update(buffer)
       const md5Hash = md5.digest('hex')
       const md5FileName = 'dist/' + file + '.md5'

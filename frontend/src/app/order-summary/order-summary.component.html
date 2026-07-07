@@ -48,6 +48,13 @@
         <div class="mdc-card">
           <div class="order-summary">{{"ORDER_SUMMARY" | translate}}</div>
           <table class="mat-table">
+            <caption class="mat-screen-reader-only">{{ 'ORDER_SUMMARY' | translate }}</caption>
+            <thead>
+              <tr class="mat-row">
+                <th class="mat-cell label" scope="col">{{"ITEM" | translate}}</th>
+                <th class="mat-cell price" scope="col">{{"PRICE" | translate}}</th>
+              </tr>
+            </thead>
             <tr class="mat-row">
               <td class="mat-cell label">{{"ITEMS" | translate}}</td>
               <td class="mat-cell price">{{ itemTotal?.toFixed(2) }}&curren;</td>

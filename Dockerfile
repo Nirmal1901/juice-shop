@@ -1,5 +1,18 @@
 FROM node:24 AS installer
-COPY . /juice-shop
+COPY package*.json tsconfig.json /juice-shop/
+COPY app.ts server.ts swagger.yml /juice-shop/
+COPY config/ /juice-shop/config/
+COPY data/ /juice-shop/data/
+COPY encryptionkeys/ /juice-shop/encryptionkeys/
+COPY frontend/ /juice-shop/frontend/
+COPY ftp/ /juice-shop/ftp/
+COPY i18n/ /juice-shop/i18n/
+COPY lib/ /juice-shop/lib/
+COPY models/ /juice-shop/models/
+COPY routes/ /juice-shop/routes/
+COPY rsn/ /juice-shop/rsn/
+COPY views/ /juice-shop/views/
+COPY uploads/ /juice-shop/uploads/
 WORKDIR /juice-shop
 RUN npm install -g typescript@^6.0.3
 RUN npm install --omit=dev
